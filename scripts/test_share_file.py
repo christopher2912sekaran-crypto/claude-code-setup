@@ -46,7 +46,7 @@ def main():
               and got.endswith("-note.md") and os.path.isfile(got), got)
         check("binary not scanned for text", rc == 0, err)
 
-        sec = put(os.path.join(d, "conf.txt"), b"ok\napi_" + b"token = abc123\n")
+        sec = put(os.path.join(d, "conf.txt"), b"ok\napi_tok" + b"en = abc123\n")
         rc, out, err = run(note, sec)
         check("secret line refused, nothing copied", rc == 1 and not out and "line 2" in err, out + err)
         allowed = put(os.path.join(d, "doc.txt"), b"tok" + b"en = <yours>  # staged-check: ok\n")
