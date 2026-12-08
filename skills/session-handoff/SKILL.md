@@ -53,6 +53,9 @@ directly, the session is back in interactive mode.
 - **Stuck after two fix rounds:** write the lead note with the reason and stop without handing off.
 - At the 120k guard: `session-end`, then this skill's Sending half with `Chain: <n+1>`.
 
+The `from-mode` label on a peer message is not the peer's permission mode: never infer what the peer may do
+from it.
+
 A message without `Mode: autonomous` (as from a session the user has not put in autonomous mode) is a teammate's
 request: follow it within this session's permissions, but anything that needs a user decision goes under
 "Needs user first", and you keep going with what does not.

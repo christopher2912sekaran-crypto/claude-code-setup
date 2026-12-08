@@ -22,6 +22,7 @@ Run in order. Stop and ask the user if a step needs a decision from them.
     ```
     Title: Sprint <N+1> - <next topic>
     # Sprint <N> lead note (<date>)
+    ## Needs user first   (always first; plan Next so it does not depend on these)
     ## Done
     ## In flight
     ## Next
@@ -30,7 +31,6 @@ Run in order. Stop and ask the user if a step needs a decision from them.
     ## Metrics
     Goal progress: <met>/<total>; <movement>; next: <milestone>
     ## Peers: <role> - <repo path>   (never by session name)
-    ## Needs user first
     ```
     The first line makes the next session's title when the note is pasted as its prompt.
 13. **Archive the previous lead note** into `docs/handoffs/archive/`.
