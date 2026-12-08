@@ -6,7 +6,6 @@
 - Two-window bridge test (Part E.3), owed since Sprint 1: with two windows open on different folders, from a session
   in window A run `python scripts/handoff_tab.py open "<A's root>"` while window B has focus; the tab must land in A.
   Also `close <root> <title>` on a test tab. Not doable from a session.
-- `main` still has no commits on GitHub; ask before opening a PR.
 
 ## Done
 - Branch `feature/tier2-bridge` (from `feature/tier1-core`), pushed.
@@ -35,6 +34,7 @@
 - Agents spawned 0 (one component per item; inline). Lead context at end ~60k.
 
 ## Rules learnt this sprint
+- The user merges to `main` themselves: never merge or open a PR to main, and don't list it as Needs user.
 - Windows: renaming over a file another process has open fails (EPERM). Heartbeat writers skip that beat; readers
   retry. Tests' fake writers must write atomically too.
 
