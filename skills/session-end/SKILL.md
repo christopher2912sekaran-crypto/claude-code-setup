@@ -8,7 +8,7 @@ description: Lead only. The end-of-session routine - restart servers, run all ch
 Run in order. Stop and ask the user if a step needs a decision from them.
 
 1. **Restart servers** (CLAUDE.md, Commands) so checks run against current code.
-2. **Run the full suite once, in the background** (one full suite at a time per machine), output to `workspace/checks-<HHMM>.log`. Read only the PASS/FAIL summary and the failing lines.
+2. **Run the full suite once, in the background**, through the machine lock so only one full suite runs at a time: `"{{PYTHON_PATH}}" "{{CCO_PATH}}/scripts/heavy_lock.py" -- <suite command>`, output to `workspace/checks-<HHMM>.log`. Read only the PASS/FAIL summary and the failing lines.
 3. **Fix FAILs** by resuming the owning agent (not a new one), with the failing lines. Rerun only the failed checks. One round; what still fails is `Not done`.
 4. **`spec-keeper`** (inline).
 5. **Stage the agreed paths only**: `git add -- <paths>`. Never `git add -A` or `git add .`.

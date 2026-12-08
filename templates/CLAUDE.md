@@ -36,7 +36,7 @@ Delegation
 Review and testing
 - **One review per feature** (`feature-review`): the whole diff after all agents finish, one fix round, one re-review. UI changes also get `design-review`, for approved screens only.
 - **Severity gate:** fix high findings; medium only if it blocks the flow; lows batched into one final round.
-- **No routine test runs.** Agents only type-check or compile. Checks run when something breaks and at session end, in the background, reading only FAIL lines. While fixing, only the changed area's checks; the full suite once before push; one full suite at a time per machine; no coverage on targeted runs.
+- **No routine test runs.** Agents only type-check or compile. Checks run when something breaks and at session end, in the background, reading only FAIL lines. While fixing, only the changed area's checks; the full suite once before push; one full suite at a time per machine (run suites and builds through `heavy_lock.py`, see Commands); no coverage on targeted runs.
 
 Peers, waiting, docs
 - **No ack-only replies** to peers. Reply with content or not at all; a sender who needs an answer says so. `notify_when_idle` only when you wait for the reply. Long material: a file path in a message of at most 15 lines.
@@ -76,4 +76,5 @@ Peers, waiting, docs
 | Start server(s) | `{{START_COMMAND}}` |
 | Stop / restart | `{{RESTART_COMMAND}}` |
 | Lint / format | `{{LINT_COMMAND}}` |
+| Full suite or build, one per machine | `"{{PYTHON_PATH}}" "{{CCO_PATH}}/scripts/heavy_lock.py" -- <command>` |
 | Staged-files check | `"{{PYTHON_PATH}}" "{{CCO_PATH}}/scripts/staged_check.py"` |
