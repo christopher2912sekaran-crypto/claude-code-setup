@@ -37,13 +37,14 @@ In a session in the project: "set up this project with the method" (the `project
 |---|---|
 | `templates/CLAUDE.md` | Project CLAUDE.md: sources of truth, working rules, safety, testing, commands |
 | `templates/docs/` | HANDOFF, GOAL, inventory, decisions, design-guide, handoffs/archive |
+| `templates/workspace-repo/` | Multi-repo effort folder: WORKSPACE.md, RESUME_LOG.md (A19, part D) |
 | `templates/workspace/` | Git-ignored scratch folder for long output, logs, screenshots, snapshots |
 | `agents/` | searcher (haiku), worker, reviewer, design-reviewer, tester (sonnet) |
-| `skills/` | handoff, spec-keeper, feature-review, design-review, session-end, goal-setting (copied per project); project-setup, session-handoff, method-improve, session-attachments (user level) |
+| `skills/` | handoff, spec-keeper, feature-review, design-review, session-end, goal-setting (copied per project); project-setup, session-handoff, method-improve, session-attachments, workspace-resume, orchestrate (user level) |
 | `bridge/` | VS Code extension: opens and closes Claude tabs in the window whose workspace holds the requested root |
 | `hooks/context_guard.py` | Soft (120k) / hard (180k) context warnings; PostToolUse + UserPromptSubmit |
 | `hooks/session_title.py` | `Title: <name>` in a prompt names the session and updates `## Live session` in docs/HANDOFF.md |
-| `scripts/` | project_sync, staged_check, install_settings, install_skills, test_hooks; handoff_tab (bridge client), open_tab.ps1 (Windows fallback), test_handoff_tab; session_metrics (cost, context, agents, errors per session), test_session_metrics; heavy_lock (one full suite or build per machine), test_heavy_lock; share_file (files for another session), test_share_file; budget_restart (daily restart after the 00:00 UTC budget reset, run by an OS scheduler job), test_budget_restart |
+| `scripts/` | project_sync, staged_check, install_settings, install_skills, test_hooks; handoff_tab (bridge client), open_tab.ps1 (Windows fallback), test_handoff_tab; session_metrics (cost, context, agents, errors per session), test_session_metrics; heavy_lock (one full suite or build per machine), test_heavy_lock; share_file (files for another session), test_share_file; budget_restart (daily restart after the 00:00 UTC budget reset, run by an OS scheduler job), test_budget_restart; workspace_status (multi-repo effort digest, next board row, format check, new effort), test_workspace_status |
 | `learnings/` | Dated lessons behind the rules |
 | `EXPERIMENTS.md` | Metrics baseline and method experiments (entry format, limits, verdicts); run by `method-improve` |
 

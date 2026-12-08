@@ -8,7 +8,7 @@ The working method is rebuilt from the brief, installs on this machine in one co
 project through at least one autonomous handoff chain, with its cost measured.
 
 ## Done when
-- [x] Self-tests pass - checked by: `for t in hooks handoff_tab session_metrics heavy_lock share_file budget_restart; do python scripts/test_$t.py | tail -1; done` - target: 6x ALL PASS
+- [x] Self-tests pass - checked by: `for t in hooks handoff_tab session_metrics heavy_lock share_file budget_restart workspace_status; do python scripts/test_$t.py | tail -1; done` - target: 7x ALL PASS
 - [x] Installer runs clean - checked by: `bash install.sh --dry-run` - target: exit 0, every shared skill listed (`--all` adds the per-project ones)
 - [ ] Tiers 1-3 (A1-A17) built - checked by: lead notes and `ls skills scripts` against brief part A - target: all present; A21 and A18 too
 - [ ] A real project set up with `project-setup` - checked by: `.claude/cco-copies.txt` exists in that project - target: yes
