@@ -8,7 +8,7 @@ A lead session plans and decides; cheap, tool-limited agents read and edit; ever
 bash install.sh            # or: bash install.sh --dry-run
 ```
 
-It finds Python, runs the hook self-tests, copies the shared skills (`project-setup`) to `~/.claude/skills/<name>/` with `{{CCO_PATH}}` filled in (each file written to `.new`, then moved), and registers the hooks in `~/.claude/settings.json` (backup first, safe to rerun). `--all` also installs the per-project skills and agents at user level; those then shadow a project's adapted copies. Restart Claude Code afterwards. Rerun it after moving this repo.
+It finds Python, runs the hook self-tests, copies the shared skills (`project-setup`) to `~/.claude/skills/<name>/` with `{{CCO_PATH}}` filled in (each file written to `.new`, then moved), and registers the hooks in `~/.claude/settings.json` (backup first, safe to rerun). It also copies the `session-handoff` skill and installs the handoff bridge extension into `~/.vscode/extensions/cco.handoff-bridge-<version>/` (`--no-bridge` skips it); reload every VS Code window afterwards. `--all` also installs the per-project skills and agents at user level; those then shadow a project's adapted copies. Restart Claude Code afterwards. Rerun it after moving this repo.
 
 **Add these allow rules yourself** to `permissions.allow` in `~/.claude/settings.json` (the installer does not touch permissions; sessions must not edit their own permissions):
 
@@ -31,10 +31,11 @@ In a session in the project: "set up this project with the method" (the `project
 | `templates/docs/` | HANDOFF, GOAL, inventory, decisions, design-guide, handoffs/archive |
 | `templates/workspace/` | Git-ignored scratch folder for long output, logs, screenshots, snapshots |
 | `agents/` | searcher (haiku), worker, reviewer, design-reviewer, tester (sonnet) |
-| `skills/` | handoff, spec-keeper, feature-review, design-review, session-end (copied per project); project-setup (user level) |
+| `skills/` | handoff, spec-keeper, feature-review, design-review, session-end (copied per project); project-setup, session-handoff (user level) |
+| `bridge/` | VS Code extension: opens and closes Claude tabs in the window whose workspace holds the requested root |
 | `hooks/context_guard.py` | Soft (120k) / hard (180k) context warnings; PostToolUse + UserPromptSubmit |
 | `hooks/session_title.py` | `Title: <name>` in a prompt names the session and updates `## Live session` in docs/HANDOFF.md |
-| `scripts/` | project_sync, staged_check, install_settings, test_hooks |
+| `scripts/` | project_sync, staged_check, install_settings, install_skills, test_hooks; handoff_tab (bridge client), open_tab.ps1 (Windows fallback), test_handoff_tab |
 | `learnings/` | Dated lessons behind the rules |
 | `EXPERIMENTS.md` | Method changes being tried, each with a metric and expected move |
 
@@ -46,3 +47,11 @@ Registered at user level only. A hook registered at both user and project level 
 - `session_title.py`: UserPromptSubmit. Log: `<temp>/cc_session_title.log`.
 
 Self-test: `python scripts/test_hooks.py`.
+
+## Handoff between sessions (Tier 2)
+
+A lead session at the context guard hands its work to a fresh tab in the same window (`session-handoff` skill). The `vscode://` open link goes to the last-focused window, not the caller's, so each window runs the **bridge** extension: it writes a heartbeat to `~/.claude/handoff_bridge/windows/` every 3 s and acts on requests in `requests/` whose root is one of its workspace folders. The client is `scripts/handoff_tab.py` (`open`, `close`, `close-self`, `windows`, `wait-new`); exit 2 means no bridge window, and on Windows `scripts/open_tab.ps1 -Folder <name>` is the fallback (it refuses to open if it cannot focus the right window).
+
+**Permission mode for new tabs:** leave the VS Code setting `claudeCode.initialPermissionMode` unset. Any value wins over everything else, and it has no auto option. Pick Auto once by hand in any tab's mode picker; new tabs then inherit it.
+
+Self-test: `python scripts/test_handoff_tab.py`. The two-window check (open from one window, see the tab land in the other) needs a real VS Code and is done by hand after install.

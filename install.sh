@@ -5,26 +5,31 @@
 #   3. copies the shared skills to ~/.claude/skills/<name>/ with {{CCO_PATH}}
 #      and {{PYTHON_PATH}} filled in (written to .new, then moved into place),
 #   4. registers the hooks in ~/.claude/settings.json
-#      (backup first; safe to rerun).
+#      (backup first; safe to rerun),
+#   5. installs the VS Code handoff bridge (Tier 2, A10) into
+#      ~/.vscode/extensions/cco.handoff-bridge-<version>/ (plain JS, no build step;
+#      older copies of it are removed). Reload VS Code windows afterwards.
 # Options:
 #   --all              also install the per-project skills and the agents at
 #                      user level. Caveat: a user-level skill is found first and
 #                      shadows a project's adapted copy of the same name.
 #   --python P         use this interpreter
 #   --dry-run          show what would change, write nothing
-# Later: builds and installs the VS Code handoff bridge (Tier 2, A10).
+#   --no-bridge        skip step 5
 set -euo pipefail
 
-SHARED_SKILLS="project-setup"
+SHARED_SKILLS="project-setup session-handoff"
 PROJECT_SKILLS="handoff spec-keeper feature-review design-review session-end"
 
 DRY=""
 ALL=""
+BRIDGE=1
 PY=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --dry-run) DRY="--dry-run" ;;
     --all) ALL=1 ;;
+    --no-bridge) BRIDGE="" ;;
     --python) shift; PY="$1" ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
@@ -52,6 +57,8 @@ echo "python:      $PY"
 
 "$PY" scripts/test_hooks.py >/dev/null || { echo "hook self-test FAILED: run $PY scripts/test_hooks.py" >&2; exit 1; }
 echo "hook self-test: PASS"
+"$PY" scripts/test_handoff_tab.py >/dev/null || { echo "handoff_tab self-test FAILED: run $PY scripts/test_handoff_tab.py" >&2; exit 1; }
+echo "handoff_tab self-test: PASS"
 
 if [ -n "$ALL" ]; then
   echo "--all: user-level copies shadow projects' adapted skills of the same name"
@@ -61,4 +68,22 @@ else
 fi
 
 "$PY" scripts/install_settings.py --python "$PY" --cco "$CCO" $DRY
+if [ -n "$BRIDGE" ]; then
+  VER="$("$PY" -c 'import json; print(json.load(open("bridge/package.json"))["version"])')"
+  EXTS="$HOME/.vscode/extensions"
+  DEST="$EXTS/cco.handoff-bridge-$VER"
+  if [ -n "$DRY" ]; then
+    echo "  would install bridge to $DEST"
+  else
+    mkdir -p "$EXTS"
+    for old in "$EXTS"/cco.handoff-bridge-*; do
+      [ -e "$old" ] && [ "$old" != "$DEST" ] && rm -rf "$old"
+    done
+    rm -rf "$DEST.new" && mkdir -p "$DEST.new"
+    cp bridge/package.json bridge/extension.js "$DEST.new/"
+    rm -rf "$DEST" && mv "$DEST.new" "$DEST"
+    echo "bridge: installed $DEST (reload every VS Code window)"
+  fi
+fi
+
 echo "done. Restart Claude Code (or reload the VS Code window) to load the hooks."

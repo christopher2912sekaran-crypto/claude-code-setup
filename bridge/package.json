@@ -1,0 +1,12 @@
+{
+  "name": "handoff-bridge",
+  "displayName": "Claude handoff bridge",
+  "description": "Opens and closes Claude Code tabs in the right window on request from handoff_tab.py.",
+  "version": "0.1.0",
+  "publisher": "cco",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {}
+}
