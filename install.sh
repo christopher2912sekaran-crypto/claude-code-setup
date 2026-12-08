@@ -18,7 +18,7 @@
 #   --no-bridge        skip step 5
 set -euo pipefail
 
-SHARED_SKILLS="project-setup session-handoff method-improve"
+SHARED_SKILLS="project-setup session-handoff method-improve session-attachments"
 PROJECT_SKILLS="handoff spec-keeper feature-review design-review session-end goal-setting"
 
 DRY=""
