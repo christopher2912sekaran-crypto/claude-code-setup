@@ -2,12 +2,11 @@ Title: Sprint 5 - first real project
 # Sprint 4 lead note (2026-12-08)
 
 ## Needs user first
-- Sign off docs/GOAL.md and answer its Questions: which real project goes first (criteria 4-5).
-- Review branch feature/tier3-metrics (base: feature/tier2-bridge 90064c8), then tick GOAL criterion 3.
-- A22 scheduler job, if you want it (00:05 UTC = 05:35 at your UTC+05:30), one per project root:
-  `schtasks /Create /SC DAILY /ST 05:35 /TN "Claude budget restart" /TR "\"C:\Python314\python.exe\" \"C:\Users\night\Pet Projects\Claude Setup\claude-code-setup\scripts\budget_restart.py\" \"<project root>\""`
-- A22 limit: the bridge only fills the new tab's input box (brief C1), so the restarted tab waits for Enter.
-  Decide: accept that, or have the next session look for a way to submit it (an extension command).
+- Pick the first real project (criteria 4-5). GOAL.md signed off by the user 2026-12-08.
+- Review branch feature/tier3-metrics, then tick GOAL criterion 3.
+- A22 scheduler job: deferred by the user ("pick up later"). Line: `schtasks /Create /SC DAILY /ST 05:35
+  /TN "Claude budget restart" /TR "\"C:\Python314\python.exe\" \"<cco>\scriptsudget_restart.py\" \"<root>\""`
+- Close the leftover test tab claude-code-setup-75 by hand (bridge close said no window; see Not done).
 
 ## Done (branch feature/tier3-metrics, pushed)
 - Review of the whole tier 3 diff (inline; the reviewer agent type is not installed in this session). Findings
@@ -22,7 +21,14 @@ Title: Sprint 5 - first real project
   the prompt-in-input-box limit visible rather than a workaround; criterion 3 check passes (A1-A18, A21, A22
   present) but stays unticked per its milestone ("after the user reviews the branch").
 
+- A22 auto-start (user asked): budget_restart now opens the tab with no prompt, waits (wait-new), then a
+  headless `claude -p --model haiku --allowedTools ListAgents,SendMessage -- <prompt>` messages the one new
+  idle peer (state-file name or folder prefix); checks it went busy. Exit 4 = opened, not started; retry with
+  --deliver-pid. Live run in this window: SENT claude-code-setup-75, session went busy. 15 checks.
+
 ## Not done / open
+- handoff_tab close right after the live test: "no bridge window for this root" though open worked 1 min
+  earlier. Unexplained; check the bridge heartbeat next session.
 - heavy_lock on POSIX (flock) still untested: no POSIX machine here.
 
 ## In flight
@@ -42,6 +48,7 @@ review findings 3/3/3 | checks 6/0 | guard warnings 0
 Goal progress: 2/6; criterion 3 passes its check, awaits your review; next: criteria 4-5 (needs project)
 
 ## Rules learnt this sprint
+- `claude -p --allowedTools A B "prompt"` eats the prompt as a tool: use `--` before the prompt.
 - Bash heredocs and `python -c` mangle `\n` inside Python string literals here; use Edit for such edits.
 
 ## Peers

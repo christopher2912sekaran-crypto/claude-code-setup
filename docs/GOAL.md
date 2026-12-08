@@ -1,6 +1,6 @@
 # Goal
 
-Status: draft
+Status: signed off (user, 2026-12-08)
 <!-- Drafted autonomously in Sprint 3 (2026-12-08) from docs/rebuild-brief.md. The user signs it off. -->
 
 ## Outcome
@@ -29,4 +29,4 @@ project through at least one autonomous handoff chain, with its cost measured.
 
 ## Questions for the user
 - Which real project goes first for criteria 4-5?
-- A22 is built (scripts/budget_restart.py); register the scheduler job? The exact line is in the latest lead note.
+- A22 scheduler job: registration deferred by the user (later).
