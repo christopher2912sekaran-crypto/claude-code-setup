@@ -1,11 +1,7 @@
 # Sprint 2 lead note (2026-12-08)
 
 ## Needs user first
-- Reload every VS Code window: `bash install.sh` was run at the user's request (bridge 0.1.0 installed, skills
-  and hooks updated); the bridge starts only after a reload.
-- Two-window bridge test (Part E.3), owed since Sprint 1: with two windows open on different folders, from a session
-  in window A run `python scripts/handoff_tab.py open "<A's root>"` while window B has focus; the tab must land in A.
-  Also `close <root> <title>` on a test tab. Not doable from a session.
+- None.
 
 ## Done
 - Branch `feature/tier2-bridge` (from `feature/tier1-core`), pushed.
@@ -27,6 +23,7 @@
 2. Sprint 4: A21 heavy_lock.py, A18 session-attachments. Skip A19, A20, A22 unless the user asks.
 
 ## Checks
+- Two-window bridge test (Part E.3): PASS, run by the user after install and reload (2026-12-08).
 - scripts/test_handoff_tab.py: ALL PASS, 5 of 5 runs (17 checks incl. JS label matching via node).
 - install.sh --dry-run: PASS (runs both self-tests).
 
