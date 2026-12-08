@@ -1,6 +1,6 @@
 ---
 name: session-end
-description: Lead only. The end-of-session routine - restart servers, run all checks, fix FAILs, spec-keeper, safe staging and secret scan, commit by path, push, metrics, goal check, lead note, hand off. Use at the end of every lead session and when the context guard gives its soft warning.
+description: Lead only. The end-of-session routine - restart servers, run all checks, fix FAILs, spec-keeper, safe staging and secret scan, commit by path, push, metrics, goal progress, lead note, hand off. Use at the end of every lead session and when the context guard gives its soft warning.
 ---
 
 # Session end
@@ -15,12 +15,9 @@ Run in order. Stop and ask the user if a step needs a decision from them.
 6. **Check what is staged**: `<python> <cco>/scripts/staged_check.py` (see CLAUDE.md, Commands). It fails on staged `.env`, venvs, `node_modules`, databases, logs, screenshots or `settings.local.json`, and on secret-looking added lines in the staged diff (password, secret or token assignments, bearer values, authorization headers, private key blocks, AWS access keys, pat_ and GitHub tokens). Unstage or fix; never bypass. A real false positive gets a trailing `staged-check: ok` comment.
 7. **Commit by path**: `git commit -m "<message>" -- <paths>`.
 8. **Push the working branch** (CLAUDE.md, Safety). Never the main branch, never force.
-9. **Every 5th sprint: method review.** Proposals only, not changes. Each as: `change / metric / expected move`. Put them in the lead note; the user decides. Accepted ones go to the method repo's EXPERIMENTS.md.
-10. **Metrics block** for the lead note:
-    ```
-    Metrics: agents spawned <n> (searcher/worker/reviewer/design/tester) | resumes <n> | review findings <raised>/<confirmed>/<fixed> | checks <pass>/<fail> | lead context at end ~<k>k | guard warnings <soft/hard>
-    ```
-11. **Goal check**: one line, which `docs/GOAL.md` "Done means" item moved, or "none".
+9. **Every 5th sprint: method review.** Proposals only, not changes. Each as: `change / metric / expected move`. Put them in the lead note; the user decides. Use the `method-improve` skill; accepted ones become entries in the method repo's EXPERIMENTS.md.
+10. **Metrics block** for the lead note: run `"{{PYTHON_PATH}}" "{{CCO_PATH}}/scripts/session_metrics.py" --block` and paste its 3 lines (cost, peak context, spend above 150k; agents and errors; typed and peer messages, cache idle rewrites). Add one line of your own: `review findings <raised>/<confirmed>/<fixed> | checks <pass>/<fail> | guard warnings <soft/hard>`. If the script fails, write "metrics unavailable: <reason>" and go on.
+11. **Goal progress** (`goal-setting` skill): one line, `Goal progress: <met>/<total>; <what moved, or "none">; next: <milestone>`. Tick a `docs/GOAL.md` criterion only after running its check this session. No GOAL.md, or still a draft: say so and put "sign off docs/GOAL.md" under Needs user first.
 12. **Lead note** `docs/handoffs/<YYYY-MM-DD>-session-lead-<n>.md` (n = previous lead note's n + 1), at most 40 lines:
     ```
     Title: Sprint <N+1> - <next topic>
@@ -31,6 +28,7 @@ Run in order. Stop and ask the user if a step needs a decision from them.
     ## Owed checks
     ## Checks: <summary>; commits <short hashes>
     ## Metrics
+    Goal progress: <met>/<total>; <movement>; next: <milestone>
     ## Peers: <role> - <repo path>   (never by session name)
     ## Needs user first
     ```

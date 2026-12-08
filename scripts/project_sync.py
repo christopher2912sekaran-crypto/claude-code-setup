@@ -36,7 +36,7 @@ CCO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECORD = ".claude/cco-copies.txt"
 INCOMING = ".claude/cco-incoming"
 PLACEHOLDER_RE = re.compile(r"\{\{[A-Z0-9_]+\}\}")
-SKIP_SKILLS = {"project-setup"}
+SKIP_SKILLS = {"project-setup", "method-improve"}
 DIFF_LINES = 80
 
 

@@ -31,13 +31,13 @@ In a session in the project: "set up this project with the method" (the `project
 | `templates/docs/` | HANDOFF, GOAL, inventory, decisions, design-guide, handoffs/archive |
 | `templates/workspace/` | Git-ignored scratch folder for long output, logs, screenshots, snapshots |
 | `agents/` | searcher (haiku), worker, reviewer, design-reviewer, tester (sonnet) |
-| `skills/` | handoff, spec-keeper, feature-review, design-review, session-end (copied per project); project-setup, session-handoff (user level) |
+| `skills/` | handoff, spec-keeper, feature-review, design-review, session-end, goal-setting (copied per project); project-setup, session-handoff, method-improve (user level) |
 | `bridge/` | VS Code extension: opens and closes Claude tabs in the window whose workspace holds the requested root |
 | `hooks/context_guard.py` | Soft (120k) / hard (180k) context warnings; PostToolUse + UserPromptSubmit |
 | `hooks/session_title.py` | `Title: <name>` in a prompt names the session and updates `## Live session` in docs/HANDOFF.md |
-| `scripts/` | project_sync, staged_check, install_settings, install_skills, test_hooks; handoff_tab (bridge client), open_tab.ps1 (Windows fallback), test_handoff_tab |
+| `scripts/` | project_sync, staged_check, install_settings, install_skills, test_hooks; handoff_tab (bridge client), open_tab.ps1 (Windows fallback), test_handoff_tab; session_metrics (cost, context, agents, errors per session), test_session_metrics |
 | `learnings/` | Dated lessons behind the rules |
-| `EXPERIMENTS.md` | Method changes being tried, each with a metric and expected move |
+| `EXPERIMENTS.md` | Metrics baseline and method experiments (entry format, limits, verdicts); run by `method-improve` |
 
 ## Hooks
 

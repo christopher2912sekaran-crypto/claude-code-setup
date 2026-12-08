@@ -15,7 +15,7 @@ From anywhere, run:
 ```
 
 The same command does a first setup and an update. It:
-- copies missing files: `CLAUDE.md`, `docs/` skeleton (HANDOFF, GOAL, inventory, decisions, design-guide, handoffs/archive), `workspace/`, `.claude/skills/{handoff,spec-keeper,feature-review,design-review,session-end}`, `.claude/agents/*.md`;
+- copies missing files: `CLAUDE.md`, `docs/` skeleton (HANDOFF, GOAL, inventory, decisions, design-guide, handoffs/archive), `workspace/`, `.claude/skills/{handoff,spec-keeper,feature-review,design-review,session-end,goal-setting}`, `.claude/agents/*.md`;
 - replaces a file only when its sha1 still matches what was last copied (the project never changed it);
 - never overwrites a file the project changed or already had: it prints a diff and puts the new template in `.claude/cco-incoming/`;
 - rewrites `.claude/cco-copies.txt` (`<sha1> <path>` per copied file);
