@@ -1,8 +1,8 @@
 # Sprint 2 lead note (2026-12-08)
 
 ## Needs user first
-- Run `bash install.sh` (not done by this session: it installs a VS Code extension that runs in every window), then
-  reload every VS Code window. Dry run is clean.
+- Reload every VS Code window: `bash install.sh` was run at the user's request (bridge 0.1.0 installed, skills
+  and hooks updated); the bridge starts only after a reload.
 - Two-window bridge test (Part E.3), owed since Sprint 1: with two windows open on different folders, from a session
   in window A run `python scripts/handoff_tab.py open "<A's root>"` while window B has focus; the tab must land in A.
   Also `close <root> <title>` on a test tab. Not doable from a session.
