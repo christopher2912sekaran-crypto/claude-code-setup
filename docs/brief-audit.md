@@ -1,4 +1,4 @@
-# Brief audit: parts B and C (2026-12-08, Sprint 5)
+# Brief audit: parts B, C and E (2026-12-08, Sprints 5-6)
 
 Where each rule of docs/rebuild-brief.md parts B and C is encoded. "Gap" is what was missing before this sprint;
 "fixed" means the fix is in this branch. T = templates/CLAUDE.md.
@@ -66,3 +66,13 @@ Where each rule of docs/rebuild-brief.md parts B and C is encoded. "Gap" is what
 | 12 | Same-named skills: user level found first | install.sh `--all` caveat; README | none |
 
 Installed copies: skill fixes reach `~/.claude/skills` only after `bash install.sh` is rerun (user's step).
+
+## Part E: suggested sessions (checked Sprint 6)
+| # | Check | Where | State |
+|---|---|---|---|
+| 1 | Tier 1 built (A1-A3, A6) | templates/, agents/, skills/ | done |
+| 2 | Hook unit tests on sample JSON | scripts/test_hooks.py, test_away.py | done |
+| 3 | Two-window test: tab lands in the right window | README (handoff bridge), live 2026-12-08 | done |
+| 4 | First baseline taken | EXPERIMENTS.md "Baseline" | done; judging rules waits for 5+ sessions |
+| 5 | Tier 4 as needed (A19, A20 built; A22 job deferred) | lead notes 5-6 | done for now |
+| - | project-setup in a first real project | GOAL criteria 4-5 | waits on the user |

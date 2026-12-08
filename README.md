@@ -67,4 +67,4 @@ A lead session at the context guard hands its work to a fresh tab in the same wi
 
 **Permission mode for new tabs:** leave the VS Code setting `claudeCode.initialPermissionMode` unset. Any value wins over everything else, and it has no auto option. Pick Auto once by hand in any tab's mode picker; new tabs then inherit it.
 
-Self-test: `python scripts/test_handoff_tab.py`. The two-window check (open from one window, see the tab land in the other) needs a real VS Code and is done by hand after install.
+Self-test: `python scripts/test_handoff_tab.py`. The two-window check (open from one window, see the tab land in the other) needs a real VS Code. Done live 2026-12-08 (Sprint 6): `open` from the method window for the root of a second window was claimed by that window's bridge, `wait-new` found the new session with that root, and the asking window got no tab.
