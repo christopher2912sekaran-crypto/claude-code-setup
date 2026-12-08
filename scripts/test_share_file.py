@@ -58,6 +58,16 @@ def main():
         check(".env refused", rc == 1 and "file name" in err, err)
         rc, out, err = run(key)
         check("key file refused", rc == 1, err)
+        gc = put(os.path.join(d, ".git-credentials"), b"x\n")
+        rc, out, err = run(gc)
+        check(".git-credentials refused", rc == 1 and "file name" in err, err)
+        os.makedirs(os.path.join(d, "b"))
+        note2 = put(os.path.join(d, "b", "note.md"), b"second\n")
+        rc, out, err = run(note, note2)
+        paths = [l[len("Attachment: "):] for l in out.strip().splitlines()]
+        check("same name twice: two distinct copies", rc == 0 and len(set(paths)) == 2
+              and all(os.path.isfile(x) for x in paths)
+              and open(paths[1], "rb").read() == b"second\n", out + err)
         rc, out, err = run(os.path.join(d, "missing.txt"))
         check("missing file refused", rc == 1 and "not a file" in err, err)
         rc, out, err = run()

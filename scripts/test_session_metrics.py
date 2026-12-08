@@ -58,6 +58,8 @@ def write(path, records):
         for r in records:
             f.write(json.dumps(r) + "\n")
         f.write("not json\n")   # a broken line must be skipped
+    with open(path, "ab") as f:
+        f.write(b"\xff\xfe not utf-8\n")   # and so must invalid UTF-8
 
 
 def build(home):

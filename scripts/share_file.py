@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from staged_check import ALLOW, SECRETS  # noqa: E402
 
 SECRET_NAMES = re.compile(
-    r"(^|[\\/])(\.env(\.(?!example$|sample$|template$)[^\\/]*)?|settings\.local\.json|\.netrc|\.npmrc|\.pypirc"
+    r"(^|[\\/])(\.env(\.(?!example$|sample$|template$)[^\\/]*)?|settings\.local\.json|\.netrc|\.npmrc|\.pypirc|\.pgpass|\.git-credentials"
     r"|credentials(\.json)?|id_(rsa|dsa|ecdsa|ed25519)|[^\\/]*\.(pem|key|p12|pfx|keystore))$", re.I)
 MAX_SCAN = 5 * 1024 * 1024
 
@@ -65,7 +65,12 @@ def main(argv):
     os.makedirs(folder, exist_ok=True)
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M")
     for p in argv:
-        dst = os.path.abspath(os.path.join(folder, "%s-%s" % (stamp, os.path.basename(p))))
+        name = os.path.basename(p)
+        dst = os.path.abspath(os.path.join(folder, "%s-%s" % (stamp, name)))
+        n = 1
+        while os.path.exists(dst):   # same name twice in a minute: never overwrite
+            n += 1
+            dst = os.path.abspath(os.path.join(folder, "%s-%d-%s" % (stamp, n, name)))
         shutil.copyfile(p, dst)
         print("Attachment: " + dst.replace("\\", "/"))
     return 0

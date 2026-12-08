@@ -128,7 +128,7 @@ def read_transcript(path, ttl):
          "first_t": None, "last_t": None, "title": None, "custom_title": None, "agent_type": None}
     seen_assistant = False
     try:
-        f = open(path, encoding="utf-8")
+        f = open(path, encoding="utf-8", errors="replace")
     except OSError:
         return None
     with f:
