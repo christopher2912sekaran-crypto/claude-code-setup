@@ -19,6 +19,14 @@ It finds Python, runs the hook self-tests, copies the shared skills (`project-se
 
 `SendMessage` is needed because a message that triggers the title hook was otherwise treated as a bypass. Add one push rule per working branch; never one for all branches, never `--force`.
 
+**Also worth allowing** (each call the auto-mode classifier reviews takes ~5 s longer than one an allow rule matches; Edit 6.8 s vs 1.6 s): read-only git (`Bash(git status:*)`, `Bash(git diff:*)`, `Bash(git log:*)`, `Bash(git show:*)`), the same under `git -C <repo>` (it needs its own patterns), and Edit and Write under your project roots (check the path form in the Claude Code permissions docs; absolute paths differ from project-relative ones). If sessions start local dev servers, allow stopping the ones they started (e.g. `taskkill` by PID); otherwise auto mode refuses it.
+
+**Unattended runs** (handoff chains, away mode):
+- Keep the machine awake (e.g. `powercfg /change standby-timeout-ac 0` while plugged in). A sleeping laptop stalled runs for 9 h in 3 days.
+- Raise the client's API retry count (an environment variable in Claude Code's settings docs; name unverified here) so a network error does not leave a session idle until someone types. `scripts/budget_restart.py` is the outside restart after the daily budget reset.
+
+**Skill or hook changes** reach only sessions started afterwards: a running session keeps the skill text it loaded at start.
+
 ## Set up a project
 
 In a session in the project: "set up this project with the method" (the `project-setup` skill). Rerun it to pull method updates into the project; files the project changed are merged, never overwritten.
