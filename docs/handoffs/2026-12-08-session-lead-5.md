@@ -1,4 +1,4 @@
-Title: Sprint 5 - first real project
+Title: Sprint 5 - brief parts B-E
 # Sprint 4 lead note (2026-12-08)
 
 ## Needs user first
@@ -34,9 +34,18 @@ Title: Sprint 5 - first real project
 ## In flight
 - Nothing.
 
-## Next
-1. Stop: the chain waits on Needs user (project choice). No handoff.
-2. After the user answers: project-setup on the chosen project, then a 3-session chain there (criteria 4-5).
+## Next (user, typed 2026-12-08: "check the rebuild brief and finish the build", parts B, C, D, E)
+Brief: docs/rebuild-brief.md (identical to the untracked "Rebuild Brief.markdown" in the root; leave that file).
+1. Part B: audit all 40 rules (B1-B4) against templates/, skills/, agents/, hooks/. Table in
+   docs/brief-audit.md: rule | where encoded | gap. Fix the gaps (one commit per area).
+2. Part C: same audit for the 12 platform facts against the scripts, bridge and skills.
+3. Part D = A19 (now in scope; the user asked): workspace repo template (WORKSPACE.md, RESUME_LOG.md),
+   workspace-resume and orchestrate skills, status script + tests. Then A20 away mode (Tier 4): build it with a
+   dry-run; mail credentials go under Needs user.
+4. Part E: E3 two-window test (open from the wrong window, tab lands in the right one) is not recorded:
+   verify it live. Check that E4's baseline exists in EXPERIMENTS.md.
+5. GOAL.md: drop A19/A20 from Not in scope; criterion 3 to cover parts A-E. Log as a user-asked change.
+Hand off at the 120k guard as usual; criteria 4-5 still wait on the project choice.
 
 ## Checks: 6 self-tests ALL PASS; install.sh --dry-run exit 0. Commits 49ac309 + this one.
 
