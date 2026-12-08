@@ -4,8 +4,8 @@ Title: Sprint 5 - first real project
 ## Needs user first
 - Pick the first real project (criteria 4-5). GOAL.md signed off by the user 2026-12-08.
 - Review branch feature/tier3-metrics, then tick GOAL criterion 3.
-- A22 scheduler job: deferred by the user ("pick up later"). Line: `schtasks /Create /SC DAILY /ST 05:35
-  /TN "Claude budget restart" /TR "\"C:\Python314\python.exe\" \"<cco>\scriptsudget_restart.py\" \"<root>\""`
+- A22 scheduler job: deferred by the user ("pick up later"). The exact schtasks line (05:35 local = 00:05
+  UTC at UTC+05:30) is in the docstring of scripts/budget_restart.py.
 - Close the leftover test tab claude-code-setup-75 by hand (bridge close said no window; see Not done).
 
 ## Done (branch feature/tier3-metrics, pushed)
@@ -35,7 +35,7 @@ Title: Sprint 5 - first real project
 - Nothing.
 
 ## Next
-1. Stop: the chain waits on Needs user (project choice, GOAL sign-off). No handoff.
+1. Stop: the chain waits on Needs user (project choice). No handoff.
 2. After the user answers: project-setup on the chosen project, then a 3-session chain there (criteria 4-5).
 
 ## Checks: 6 self-tests ALL PASS; install.sh --dry-run exit 0. Commits 49ac309 + this one.
