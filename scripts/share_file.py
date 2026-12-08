@@ -6,8 +6,8 @@
 Copies each file to $CC_SHARE (default <temp>/cc_share)/<session>/<YYYYMMDD-HHMM>-<name>,
 where <session> is CLAUDE_CODE_SESSION_ID (or "nosession"), and prints one
 `Attachment: <absolute path>` line per file, ready to paste into a SendMessage.
-Refuses (exit 1, nothing copied) a file that looks secret: .env, settings.local.json,
-private keys, credential files, or a text file with a secret-looking line (patterns
+Refuses (exit 1, nothing copied) a secret-looking file (.env, settings.local.json,
+private keys, credential files) or a text file with a secret-looking line (patterns
 from staged_check.py; a line ending in `staged-check: ok` is skipped).
 """
 import datetime as dt
