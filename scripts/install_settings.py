@@ -6,7 +6,10 @@ replaced, everything else in the file is kept. A timestamped backup is
 written before any change. Hooks belong at user level only: a hook that is
 also registered in a project runs twice.
 
-Usage: python install_settings.py --python PY --cco DIR [--settings PATH] [--dry-run]
+--away also registers hooks/away_notify.py (A20) on Stop, PermissionRequest and
+PreToolUse(AskUserQuestion); without it, an earlier away registration is removed.
+
+Usage: python install_settings.py --python PY --cco DIR [--settings PATH] [--away] [--dry-run]
 """
 import argparse
 import json
@@ -15,7 +18,7 @@ import shutil
 import time
 
 GUARD_MATCHER = "Read|Bash|Grep|Glob|WebFetch|Agent|Task|mcp__.*"
-OURS = ("context_guard.py", "session_title.py")
+OURS = ("context_guard.py", "session_title.py", "away_notify.py")
 
 
 def cmd(python, cco, script):
@@ -38,6 +41,7 @@ def main():
     ap.add_argument("--cco", required=True)
     ap.add_argument("--settings", default=os.path.join(os.path.expanduser("~"), ".claude", "settings.json"))
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--away", action="store_true")
     a = ap.parse_args()
     py, cco = a.python.replace("\\", "/"), a.cco.replace("\\", "/").rstrip("/")
 
@@ -57,6 +61,19 @@ def main():
         {"type": "command", "command": cmd(py, cco, "context_guard.py"), "timeout": 15},
         {"type": "command", "command": cmd(py, cco, "session_title.py"), "timeout": 15}]})
     hooks["UserPromptSubmit"] = ups
+
+    away = {"type": "command", "command": cmd(py, cco, "away_notify.py"), "timeout": 10}
+    for event, matcher in (("Stop", None), ("PermissionRequest", None), ("PreToolUse", "AskUserQuestion")):
+        groups = strip_ours(hooks.get(event))
+        if a.away:
+            g = {"hooks": [dict(away)]}
+            if matcher:
+                g = {"matcher": matcher, "hooks": [dict(away)]}
+            groups.append(g)
+        if groups:
+            hooks[event] = groups
+        else:
+            hooks.pop(event, None)
 
     out = json.dumps(settings, indent=2) + "\n"
     if a.dry_run:

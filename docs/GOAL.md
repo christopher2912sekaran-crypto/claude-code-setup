@@ -8,9 +8,9 @@ The working method is rebuilt from the brief, installs on this machine in one co
 project through at least one autonomous handoff chain, with its cost measured.
 
 ## Done when
-- [x] Self-tests pass - checked by: `for t in hooks handoff_tab session_metrics heavy_lock share_file budget_restart workspace_status; do python scripts/test_$t.py | tail -1; done` - target: 7x ALL PASS
+- [x] Self-tests pass - checked by: `for t in hooks handoff_tab session_metrics heavy_lock share_file budget_restart workspace_status away; do python scripts/test_$t.py | tail -1; done` - target: 8x ALL PASS
 - [x] Installer runs clean - checked by: `bash install.sh --dry-run` - target: exit 0, every shared skill listed (`--all` adds the per-project ones)
-- [ ] Tiers 1-3 (A1-A17) built - checked by: lead notes and `ls skills scripts` against brief part A - target: all present; A21 and A18 too
+- [ ] Brief parts A-E built - checked by: lead notes, `ls skills scripts` against part A (A1-A22), docs/brief-audit.md for parts B-C (no open gap), part E checks recorded - target: all present
 - [ ] A real project set up with `project-setup` - checked by: `.claude/cco-copies.txt` exists in that project - target: yes
 - [ ] One handoff chain of 3+ sessions in a real project - checked by: `python scripts/session_metrics.py --project <dir>` - target: 3+ sessions, each with a lead note
 - [ ] Baseline taken and first experiment judged - checked by: EXPERIMENTS.md - target: an entry with a Result
@@ -21,7 +21,7 @@ project through at least one autonomous handoff chain, with its cost measured.
 - After 5 sessions on the method: criterion 6
 
 ## Not in scope
-- A19 multi-repo, A20 away mode by mail, unless the user asks.
+- Sending real mail before the user fills in the mail settings (A20 stays dry-run until then).
 
 ## Constraints
 - Standard-library Python only; Windows + Git Bash first, POSIX should still work.

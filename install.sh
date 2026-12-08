@@ -16,6 +16,7 @@
 #   --python P         use this interpreter
 #   --dry-run          show what would change, write nothing
 #   --no-bridge        skip step 5
+#   --away             also register the away-mode hook (A20; mails only after setup)
 set -euo pipefail
 
 SHARED_SKILLS="project-setup session-handoff method-improve session-attachments workspace-resume orchestrate"
@@ -24,12 +25,14 @@ PROJECT_SKILLS="handoff spec-keeper feature-review design-review session-end goa
 DRY=""
 ALL=""
 BRIDGE=1
+AWAY=""
 PY=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --dry-run) DRY="--dry-run" ;;
     --all) ALL=1 ;;
     --no-bridge) BRIDGE="" ;;
+    --away) AWAY="--away" ;;
     --python) shift; PY="$1" ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
@@ -67,7 +70,7 @@ else
   "$PY" scripts/install_skills.py --cco "$CCO" --python "$PY" $DRY $SHARED_SKILLS
 fi
 
-"$PY" scripts/install_settings.py --python "$PY" --cco "$CCO" $DRY
+"$PY" scripts/install_settings.py --python "$PY" --cco "$CCO" $DRY $AWAY
 if [ -n "$BRIDGE" ]; then
   VER="$("$PY" -c 'import json; print(json.load(open("bridge/package.json"))["version"])')"
   EXTS="$HOME/.vscode/extensions"
