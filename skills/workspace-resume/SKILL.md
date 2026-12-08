@@ -37,7 +37,8 @@ running and has a next task:
 4. Write its live name into the Board's `Live session` column for its row.
 
 ## 3. Send once all names are known
-To each started member, one message (`Mode: chain` members get `Mode: autonomous`):
+To each started member, one message. The `Mode: autonomous` line goes only to `Mode: chain` members; leave it
+out for `interactive` ones (they answer their user, not you):
 ```
 Title: Sprint <N+1> - <task>
 Mode: autonomous

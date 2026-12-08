@@ -93,6 +93,9 @@ def main():
         os.makedirs(replies)
         rc, out, err = mail("serve", "--reply-dir", replies, "--once")
         check("serve: no reply yet", rc == 0 and "NO REPLY" in out, out + err)
+        shutil.copy(sent, os.path.join(replies, "self-copy.eml"))
+        rc, out, err = mail("serve", "--reply-dir", replies, "--once")
+        check("serve: own notice in inbox (mail to self) is not a reply", rc == 0 and "NO REPLY" in out, out + err)
         with open(os.path.join(replies, "r.eml"), "w", encoding="utf-8") as f:
             f.write("From: me@example.invalid\nSubject: Re: [%s] shop-api asks\n\nStripe, and keep it test mode.\n\n"
                     "On Tue someone wrote:\n> Which payment provider\n" % code)

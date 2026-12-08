@@ -24,6 +24,7 @@ import argparse
 import email
 import email.policy
 import glob
+import imaplib
 import json
 import os
 import re
@@ -32,6 +33,7 @@ import time
 from email.message import EmailMessage
 
 HOME = os.path.expanduser("~")
+TAG = "X-Claude-Away"
 SEND_NAMES = ("AWAY_MAIL_TO", "AWAY_SMTP_HOST", "AWAY_SMTP_USER", "AWAY_SMTP_PASSWORD")
 ALL_NAMES = SEND_NAMES + ("AWAY_MAIL_FROM", "AWAY_SMTP_PORT", "AWAY_IMAP_HOST", "AWAY_IMAP_USER", "AWAY_IMAP_PASSWORD")
 
@@ -63,6 +65,7 @@ def build(item):
     msg["Subject"] = "[%s] %s" % (item["code"], item["headline"])
     msg["To"] = os.environ.get("AWAY_MAIL_TO", "you@example.invalid")
     msg["From"] = os.environ.get("AWAY_MAIL_FROM") or os.environ.get("AWAY_SMTP_USER") or "claude@example.invalid"
+    msg[TAG] = item["code"]  # marks our own notice: a self-addressed copy in the inbox is not a reply
     lines = list(item.get("facts", []))[:3]
     lines += ["", "Needs you: %s" % item.get("needs", "reply"),
               "", "Reply to this mail; keep %s in the subject. Your first lines go to the session." % item["code"]]
@@ -139,7 +142,6 @@ def replies_from_dir(d):
 
 
 def replies_from_imap():
-    import imaplib
     host = os.environ.get("AWAY_IMAP_HOST")
     if not host:
         return
@@ -157,6 +159,8 @@ def replies_from_imap():
 
 def find_reply(codes, source):
     for raw in source:
+        if email.message_from_bytes(raw, policy=email.policy.default).get(TAG):
+            continue  # our own notice (mail to self), not a reply
         subject, text = reply_text(raw)
         hay = subject + "\n" + raw.decode("utf-8", "replace")[:4000]
         for code in codes:
@@ -171,13 +175,19 @@ def serve(a):
         if not os.path.exists(flag_path()):
             print("AWAY OFF")
             return 0
-        rc = flush(a.send)
-        if rc:
-            return rc
-        codes = pending_codes()
+        try:
+            rc = flush(a.send)
+            if rc:
+                return rc
+            codes = pending_codes()
+            hit = None
+            if codes:
+                source = replies_from_dir(a.reply_dir) if a.reply_dir else replies_from_imap()
+                hit = find_reply(codes, source)
+        except (OSError, EOFError, imaplib.IMAP4.error) as e:  # network or mailbox error: retry next round
+            print("mail error (retrying): %s" % type(e).__name__, file=sys.stderr)
+            codes, hit = {}, None
         if codes:
-            source = replies_from_dir(a.reply_dir) if a.reply_dir else replies_from_imap()
-            hit = find_reply(codes, source)
             if hit:
                 code, text = hit
                 it = codes[code]
